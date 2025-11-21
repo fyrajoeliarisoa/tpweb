@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire avec JavaScript</title>
+</head>
+<body>
+
+<form id="form1">
+    <label for="input1">Champ Texte 1:</label>
+    <input type="text" id="input1" oninput="copyText()">
+</form>
+
+<form id="form2">
+    <label for="input2">Champ Texte 2:</label>
+    <input type="text" id="input2">
+</form>
+
+<script>
+function copyText() {
+    var input1Value = document.getElementById('input1').value;
+    document.getElementById('input2').value = input1Value;
+}
+</script>
+
+</body>
+</html>

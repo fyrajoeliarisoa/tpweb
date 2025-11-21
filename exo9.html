@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let h1 = document.createElement('h1');
+        let p1 = document.createElement('p');
+        let p2 = document.createElement('p');
+        let p3 = document.createElement('p');
+        let gras = document.createElement('b');
+        let gras1 = document.createElement('b');
+        let gras2 = document.createElement('b');
+        let table = document.createElement('table');
+        let tr = document.createElement('tr');
+        let tr1 = document.createElement('tr');
+        var td = document.createElement('td');
+        var td1 = document.createElement('td');
+        var td2 = document.createElement('td');
+        var th1 = document.createElement('th');
+        var th2 = document.createElement('th');
+        var th3 = document.createElement('th');
+        table.setAttribute('border','1');
+        table.appendChild(tr);
+        table.appendChild(tr1);
+        tr.appendChild(th1);
+        tr.appendChild(th2);
+        tr.appendChild(th3);
+        tr1.appendChild(td);
+        tr1.appendChild(td1);
+        tr1.appendChild(td2);
+        td.textContent='et voici';
+        td1.textContent='une seconde';
+        td2.textContent='ligne';
+        th1.textContent='Première case';
+        th2.textContent='seconde case';
+        th3.textContent='Troisième case';
+        
+    
+        p1.appendChild(gras);
+        p2.appendChild(gras1);
+        p3.appendChild(gras2);
+        
+        document.body.appendChild(h1);
+        document.body.appendChild(p1);
+        document.body.appendChild(p2);
+        document.body.appendChild(p3);
+        document.body.appendChild(table);
+    </script>
+</body>
+</html>

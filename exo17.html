@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convertisseur DHS/EUR</title>
+    <style>
+        body { font-family: Arial, sans-serif;
+             margin: 20px;
+            margin-top: 50px;
+        margin-left: 300px;}
+        input { margin: 5px; }
+    </style>
+</head>
+<body>
+    <fieldset>
+    <h1>Convertisseur DHS/EUR</h1>
+    
+    <h2>Convertir DHS en EUR</h2>
+    <input type="number" id="dhs" placeholder="Montant en DHS">
+    <button onclick="test()">Convertir</button>
+    <p id="resultDhsToEur"></p>
+
+    <h2>Convertir EUR en DHS</h2>
+    <input type="number" id="eur" placeholder="Montant en EUR">
+    <button onclick="convertir()">Convertir</button>
+    <p id="resultEurToDhs"></p>
+
+    <script>
+        const tauxDeChange = 10.18;
+
+        function test() {
+            const dhs = parseFloat(document.getElementById('dhs').value);
+            const euros = dhs / tauxDeChange;
+            document.getElementById('resultDhsToEur').innerText = 
+                `${dhs} DHS = ${euros.toFixed(2)} EUR`;
+        }
+
+        function convertir() {
+            const eur = parseFloat(document.getElementById('eur').value);
+            const dhs = eur * tauxDeChange;
+            document.getElementById('resultEurToDhs').innerText = 
+                `${eur} EUR = ${dhs.toFixed(2)} DHS`;
+        }
+    </script>
+    </fieldset>
+</body>
+</html>

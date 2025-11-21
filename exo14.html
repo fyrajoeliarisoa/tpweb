@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Example</title>
+    <style>
+        .ajuster {
+            margin-top: 50px;
+            margin-left: -70px;
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        let form = document.createElement("form");
+        form.setAttribute("name", "formulaire");
+        let textArea = document.createElement("textarea");
+        textArea.setAttribute("name", "text");
+        let submitButton = document.createElement("input");
+        submitButton.setAttribute("type", "submit");
+        submitButton.setAttribute("value", "confirmer");
+        submitButton.classList.add("ajuster");
+        form.appendChild(textArea);
+        form.appendChild(submitButton);
+        document.body.appendChild(form);
+        form.addEventListener('submit', function() { 
+            let textValue = textArea.value; 
+            if (textValue == "") {
+                alert("Veillez completer");
+            } else {
+                alert("Félicitation !");
+            }
+        });
+    </script>
+</body>
+</html>

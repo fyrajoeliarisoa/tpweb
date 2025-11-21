@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire avec JavaScript</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+    </style>
+</head>
+<body>
+
+<h1>Copie le  texte</h1>
+<label for="source">exemple :</label>
+<input type="text" id="source" placeholder="Entrez un texte">
+<button onclick="copyText()">Copier </button>
+
+<label for="target">effet :</label>
+<input type="text" id="target" readonly>
+
+<h1>Liste déroulante des pays</h1>
+<label for="country">Choisissez un pays :</label>
+<select id="country" onchange="showCapital()">
+    <option value="">--Sélectionner un pays--</option>
+    <option value="france">France</option>
+    <option value="espagne">Espagne</option>
+    <option value="italie">Italie</option>
+    <option value="allemagne">Allemagne</option>
+</select>
+
+<label for="capital">Capitale :</label>
+<input type="text" id="capital" readonly>
+
+<script>
+    function copyText() {
+        const sourceText = document.getElementById('source').value;
+        document.getElementById('target').value = sourceText;
+    }
+
+    function showCapital() {
+        const country = document.getElementById('country').value;
+        const capitalField = document.getElementById('capital');
+        
+        const capitals = {
+            france: "Paris",
+            espagne: "Madrid",
+            italie: "Rome",
+            allemagne: "Berlin"
+        };
+
+        capitalField.value = capitals[country] || "";
+    }
+</script>
+
+</body>
+</html>

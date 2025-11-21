@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>AddressBook</title>
+    <script>
+        function afficherAdresse(checkbox, adresse) {
+            const textarea = document.getElementById('adresse');
+            if (checkbox.checked) {
+                textarea.value += adresse + '\n';
+            } else {
+                textarea.value = textarea.value.split('\n').filter(line => line !== adresse).join('\n');
+            }
+            textarea.focus();
+            textarea.select();
+        }
+    </script>
+</head>
+<body>
+    <h2>Mon AddressBook</h2>
+    <form>
+        <label><input type="checkbox" onclick="afficherAdresse(this, '123 Rue Exemple, Paris')"> 123 Rue Exemple, Paris</label><br>
+        <label><input type="checkbox" onclick="afficherAdresse(this, '456 Avenue Test, Lyon')"> 456 Avenue Test, Lyon</label><br>
+        <label><input type="checkbox" onclick="afficherAdresse(this, '789 Boulevard Démo, Marseille')"> 789 Boulevard Démo, Marseille</label><br>
+    </form>
+    <textarea id="adresse" rows="5" cols="40" readonly></textarea>
+</body>
+</html>

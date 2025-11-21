@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Addition de Fractions</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        input { margin: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Addition de Fractions</h1>
+    
+    <label for="a">a :</label>
+    <input type="number" id="a" placeholder="Valeur de a" required>
+    <label for="x">x :</label>
+    <input type="number" id="x" placeholder="Valeur de x" required>
+    <br>
+    
+    <label for="b">b :</label>
+    <input type="number" id="b" placeholder="Valeur de b" required>
+    <label for="y">y :</label>
+    <input type="number" id="y" placeholder="Valeur de y" required>
+    <br>
+    
+    <button onclick="Fractions()">Additionner</button>
+    <p id="resultat"></p>
+
+    <script>
+        function pgcd(a, b) {
+            return b === 0 ? Math.abs(a) : pgcd(b, a % b);
+        }
+
+        function Fractions() {
+            const a = parseInt(document.getElementById('a').value);
+            const x = parseInt(document.getElementById('x').value);
+            const b = parseInt(document.getElementById('b').value);
+            const y = parseInt(document.getElementById('y').value);
+
+            if (x === 0 || y === 0) {
+                document.getElementById('resultat').innerText = "x et y doivent être différents de zéro.";
+                return;
+            }
+
+            
+            const numerateur = a * y + b * x;
+            const denominateur = x * y;
+
+            
+            const divisor = pgcd(numerateur, denominateur);
+            const numerateurReduit = numerateur / divisor;
+            const denominateurReduit = denominateur / divisor;
+
+            document.getElementById('resultat').innerText = 
+                `Résultat : ${numerateurReduit} / ${denominateurReduit}`;
+        }
+    </script>
+</body>
+</html>

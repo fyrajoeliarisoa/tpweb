@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afficher Message sur Hover</title>
+    <style>
+        
+        a {
+            position: relative; 
+            color: blue;
+            text-decoration: none;
+        }
+
+        
+        a:after {
+            content: "Cliquez ici pour en savoir plus";
+            position: absolute;
+            bottom: -20px; 
+            left: 0;
+            background-color: yellow;
+            padding: 5px;
+            border: 1px solid #ccc;
+            display: none; 
+            white-space: nowrap;
+        }
+
+    
+        a:hover::after {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <a href="https://www.example.com">Visitez Example.com</a>
+</body>
+</html>
+

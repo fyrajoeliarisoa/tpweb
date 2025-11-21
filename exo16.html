@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calcul du double</title>
+    <script>
+        function calculerDouble() {
+            const nombre = parseFloat(document.getElementById('nombre').value);
+            const double = doubleNombre(nombre);
+            document.getElementById('resultat').textContent = `Voici son double : ${double}`;
+        }
+
+        function doubleNombre(n) {
+            return n * 2;
+        }
+    </script>
+</head>
+<body>
+    <h1>Calcul en double</h1>
+    <label for="nombre">Entrez un nombre :</label>
+    <input type="number" id="nombre" required>
+    <button onclick="calculerDouble()">Calculer</button>
+    <p id="resultat"></p>
+</body>
+</html>

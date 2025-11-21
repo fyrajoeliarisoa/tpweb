@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire </title>
+</head>
+<body>
+    <script>
+        function Bonjour(Monoform){
+            var txt="et bonne journée!"
+            var messageDiv=document.getElementById('message');
+            (Monoform.prenom.value!==""){
+                messageDiv.innerHTML="<p>Bonjour,"+ txt +"<br></P>"
+            }else{
+                alert("Ecrivez votre prénom!");
+            }
+
+        }
+    </script>
+    
+
+    <form name="Formulaire">
+        
+        <input type="text" name="prenom" value="Entrez votre prénom" required>
+        <input type="button"name="bouton1"value="Salut"onclick="Bonjour(formulaire)">
+    </form>
+    <div id="message"></div>
+    
+</body>
+</html>
